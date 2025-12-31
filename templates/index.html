@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Sales Forecasting</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <h1>Sales Forecasting System</h1>
+
+    <form method="post">
+        <label>Enter Months:</label>
+        <input type="number" name="months" min="1" required>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+    <h2>Forecasted Sales</h2>
+    <ul>
+        {% for val in prediction %}
+            <li>{{ val }}</li>
+        {% endfor %}
+    </ul>
+    {% endif %}
+</body>
+</html>
